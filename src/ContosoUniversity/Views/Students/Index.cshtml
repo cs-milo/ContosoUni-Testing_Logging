@@ -1,0 +1,17 @@
+@model IEnumerable<ContosoUniversity.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+<h1>Students</h1>
+<p><a class="btn btn-primary" asp-action="Create">Create New</a></p>
+@if (!Model.Any()) { <p>No students yet.</p> }
+else {
+<table class="table table-striped">
+  <thead><tr><th>Last</th><th>First</th><th>Date</th></tr></thead>
+  <tbody>
+  @foreach (var s in Model) {
+    <tr><td>@s.LastName</td><td>@s.FirstMidName</td><td>@s.EnrollmentDate.ToShortDateString()</td></tr>
+  }
+  </tbody>
+</table>
+}
